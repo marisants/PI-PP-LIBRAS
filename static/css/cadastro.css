@@ -1,0 +1,98 @@
+:root{
+    --cor-dos-textos: #F4762D;
+}
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    min-height: 100vh;
+    background: radial-gradient(50% 122.05% at 50% 50%, #FFB35E 21.63%, #FFA600 40.38%, #FF9900 66.35%, #FF8C00 82.69%, #FF8000 95.67%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.info{
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+}
+.info p{
+    font-size: 30px;
+    color: #FFFFFF;
+}
+.form{
+    width: 680px;
+    height: 700px;
+    padding: 80px;
+    background-color: #FFFEFE;
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+.form h1{
+    color: var(--cor-dos-textos);
+    font-family: Montserrat;
+    font-weight: 800;
+    font-size: 40px;
+}
+.form p{
+    text-align: center;
+    font-size: 18px;
+}
+form{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.inp{
+    display: flex;
+    box-shadow: 0px 4px 12px 0px #0000004D;
+    border: 1px solid #FFFFFF;
+    width: 100%;
+    height: 60px;
+    border-radius: 15px;
+}
+.icon{
+    background-color: var(--cor-dos-textos);
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+    width: 15%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+input{
+    width: 85%;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+    border: none;
+    padding: 20px;   
+}
+input::placeholder{
+    color: var(--cor-dos-textos);
+    font-weight: bold;
+    font-size: 18px;
+}
+button{
+    background-color: #FFFFFF;
+    color: var(--cor-dos-textos);
+    font-weight: bold;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 4px 10px 0px #00000080;
+    border: none;
+    width: 40%;
+    height: 50px;
+    border-radius: 15px;
+    margin-top: 25px;
+    margin-left: 30%;
+}
+.material-symbols-outlined{
+    font-size: 35px;
+    color: #FFFFFF;
+}

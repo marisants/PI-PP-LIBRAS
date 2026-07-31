@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block corpo %}
+    <h1>Módulos</h1>
+    <div class="modulos">
+        <div class="caixa">
+            <p>Introdução</p>
+        </div>
+        <div class="caixa">
+            <p>Alfabetixação</p>
+        </div>
+        <div class="caixa">
+            <p>Conversação</p>
+        </div>
+        <div class="caixa">
+            <p></p>
+        </div>
+    </div>
+{% endblock %}
+
+{% block style %}
+    <style>
+        main h1{
+            color: #F4762D;
+            font-size: 45px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+        .modulos{
+            display: flex;
+            gap: 100px;
+            flex-wrap: wrap;
+        }
+        .caixa{
+            width: 657px;
+            height: 358px;
+            border-radius: 10px;
+            background-color: #FCB876;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: center;
+        }
+        .caixa p{
+            background-color: #F4762D;
+            width: 75%;
+            text-align: center;
+        }
+    </style>
+{% endblock %}

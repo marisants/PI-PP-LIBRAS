@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"> <!-- biblioteca de icones -->
+    <link rel="stylesheet" href="{{url_for('static', filename='css/cadastro.css')}}">
+    <title>Sinaliza</title>
+    <style>
+        .form{
+            gap: 90px;
+        }
+    </style>
+</head>
+<body>
+    <div class="info">
+        <img src="{{ url_for('static', filename='image/logo.png' ) }}" alt="logo" width="620px" height="150px">
+        <p>Um software desenvolvido por alunos <br> do IFRN para alunos do IFRN</p>
+        <img src="{{ url_for('static', filename='image/pessoascadastro.png' ) }}" alt="pessoas" width="705px" height="471px">
+    </div>
+    <div class="form">
+        <h1>Login</h1>
+        <form action="">
+            <div class="inp">
+                <div class="icon">
+                    <i class="material-symbols-outlined">how_to_reg</i>
+                </div>
+                <input type="text" placeholder="Email ou nome do usuário">
+            </div>
+            <div class="inp">
+                <div class="icon">
+                    <i class="material-symbols-outlined">lock</i>
+                </div>
+                <input type="password" placeholder="Senha">
+            </div>
+            <button type="submit">Acessar</button>
+        </form>
+        <p>Esqueceu sua senha? <a href="">recuperar senha</a></p>
+    </div>
+</body>
+</html>
