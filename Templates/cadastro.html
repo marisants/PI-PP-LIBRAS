@@ -15,24 +15,24 @@
     </div>
     <div class="form">
         <h1>Cadastro</h1>
-        <form action="">
+        <form method="POST" action="/cadastro">
             <div class="inp">
                 <div class="icon">
                     <i class="material-symbols-outlined">mark_as_unread</i>
                 </div>
-                <input type="email" placeholder="Email">
+                <input type="email" placeholder="Email" name="email">
             </div>
             <div class="inp">
                 <div class="icon">
                     <i class="material-symbols-outlined">how_to_reg</i>
                 </div>
-                <input type="text" placeholder="Nome do usuário">
+                <input type="text" placeholder="Nome do usuário" name="nome">
             </div>
             <div class="inp">
                 <div class="icon">
                     <i class="material-symbols-outlined">lock</i>
                 </div>
-                <input type="password" placeholder="Senha">
+                <input type="password" placeholder="Senha" name="senha">
             </div>
             <button type="submit">Cadastrar</button>
         </form>
