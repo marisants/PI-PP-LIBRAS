@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block corpo %}
+    <h1>Módulo 1</h1>
+    <div class="tudo">
+        <div class="infor">
+            <p>Nesse módulo você aprenderá os sinais básicos da conversação em Libras, desenvolvendo habilidades essenciais para se comunicar de forma simples e eficiente. Por meio de videoaulas, resumos e atividades práticas, serão apresentados cumprimentos, apresentações pessoais, expressões do cotidiano e vocabulário introdutório da Língua Brasileira de Sinais. Ao final do módulo, você será capaz de compreender e utilizar sinais básicos em situações de comunicação do dia a dia, dando os primeiros passos rumo à fluência em Libras.</p>
+        </div>
+        <a href="{{ url_for('modulo1_aulas' ) }}" id="button">Próximo</a>
+    </div>
+{% endblock %}
+
+{% block style %}
+    <style>
+        main h1{
+            color: #F4762D;
+            font-size: 45px;
+            font-weight: 800;
+            margin-bottom: 35px;
+        }
+        .infor{
+            width: 100%;
+            padding: 60px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.6);
+            background-color: #FCB876;
+            color: #FFFFFF;
+            font-size: 20px;
+            margin-bottom: 55px;
+        }
+        #button{
+            background-color: #FFFFFF;
+            color: #F4762D;
+            font-weight: bold;
+            font-size: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0px 4px 10px 0px #00000080;
+            border: none;
+            width: 240px;
+            height: 50px;
+            border-radius: 15px;
+            text-decoration: none;
+        }
+        .tudo{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+{% endblock %}
