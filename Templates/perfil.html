@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block corpo %}
+
+<div class="perfil">
+    <h1>Meu Perfil</h1>
+
+    <p>Nome: {{ usuario.nome }}</p>
+    <p>E-mail: {{ usuario.email }}</p>
+
+        <div class="form">
+            <form method="POST" action="/perfil">
+                <div class="inp">
+                    <div class="icon">
+                        <i class="material-symbols-outlined">how_to_reg</i>
+                    </div>
+                    <input type="text" placeholder="Nome do usuário" name="nome" value="{{ usuario.nome }}">
+                </div>
+                <button type="submit">Salvar alterações</button>
+                <button type="reset">Cancelar</button>
+                {% if erro %}
+                    <p>{{ erro }}</p>
+                {% endif %}
+            </form>
+        </div>
+        <a href="{{ url_for('auth.logout') }}">Sair</a>
+        <form method="POST" action="{{ url_for('auth.excluir_conta') }}" onsubmit="return confirm('Tem certeza que deseja excluir sua conta?')">
+            <button type="submit">Excluir minha conta</button>
+</form>
+</div>
+
+{% endblock %}
+
+{% block style %}
+
+<link rel="stylesheet" href="{{url_for('static', filename='css/perfil.css')}}">
+{% endblock %}

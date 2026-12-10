@@ -35,6 +35,9 @@
                 <input type="password" placeholder="Senha" name="senha">
             </div>
             <button type="submit">Cadastrar</button>
+            {% if erro %}
+                <p>{{ erro }}</p>
+            {% endif %}
         </form>
         <p>Já possui uma conta? <a href="{{ url_for('auth.login' ) }}">Faça login aqui</a></p>
     </div>
