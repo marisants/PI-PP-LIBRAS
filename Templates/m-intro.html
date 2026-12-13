@@ -4,9 +4,13 @@
     <h1>Módulo 1</h1>
     <div class="tudo">
         <div class="infor">
-            <p>Nesse módulo você aprenderá os sinais básicos da conversação em Libras, desenvolvendo habilidades essenciais para se comunicar de forma simples e eficiente. Por meio de videoaulas, resumos e atividades práticas, serão apresentados cumprimentos, apresentações pessoais, expressões do cotidiano e vocabulário introdutório da Língua Brasileira de Sinais. Ao final do módulo, você será capaz de compreender e utilizar sinais básicos em situações de comunicação do dia a dia, dando os primeiros passos rumo à fluência em Libras.</p>
+            <p>{{modulo.descricao}}</p>
         </div>
         <a href="{{ url_for('modulo.modulo1_aulas' ) }}" id="button">Próximo</a>
+        <form action="{{ url_for('modulo.excluir_modulo', id_m=modulo.id_modulo ) }}" method="post">
+            <button>Excluir</button>
+        </form>
+        <a href="{{ url_for('modulo.editar_modulo', id_m=modulo.id_modulo ) }}">Editar Modulo</a>
     </div>
 {% endblock %}
 

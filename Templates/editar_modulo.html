@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block corpo %}
+    <form action="{{ url_for('modulo.editar_modulo', id_m=modulo.id_modulo ) }}" method="post">
+        <input type="text" name="titulo" id="" value="{{modulo.titulo}}">
+        <input type="text" name="descricao" value="{{modulo.descricao}}">
+        <input type="text" name="nivel" id="" value="{{modulo.nivel}}">
+        <input type="text" name="tipo" value="{{modulo.tipo}}">
+        <button type="submit">Editar Modulo</button>
+    </form>
+{% endblock %}

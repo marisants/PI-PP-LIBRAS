@@ -2,19 +2,17 @@
 
 {% block corpo %}
     <h1>Módulos</h1>
+    <a href="{{ url_for('modulo.cadastro_modulo' ) }}"><button>Cadastrar Modulo</button></a>
     <div class="modulos">
-        <a href="{{ url_for('modulo.modulo1' ) }}" class="caixa">
-            <p>Introdução</p>
-        </a>
-        <a href="#" class="caixa">
-            <p>Alfabetização</p>
-        </a>
-        <a href="#" class="caixa">
-            <p>Conversação</p>
-        </a>
-        <a href="#" class="caixa">
-            <p></p>
-        </a>
+        {% if not modulos %}
+            <h1>Ainda não temos modulos disponiveis!</h1>
+        {% else %}
+            {% for modulo in modulos %}
+                <a href="{{ url_for('modulo.modulo_intro', id_m = modulo.id_modulo ) }}" class="caixa">
+                    <p>{{modulo.titulo}}</p>
+                </a>
+            {% endfor %}
+        {% endif %}
     </div>
 {% endblock %}
 
