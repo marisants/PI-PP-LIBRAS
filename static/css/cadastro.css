@@ -92,6 +92,11 @@ button{
     margin-top: 25px;
     margin-left: 30%;
 }
+button:hover{
+    background-color: var(--cor-dos-textos);
+    color: #FFFFFF;
+    transition: 0.5s;
+}
 .material-symbols-outlined{
     font-size: 35px;
     color: #FFFFFF;
