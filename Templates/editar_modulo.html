@@ -1,11 +1,47 @@
 {% extends 'base.html' %}
 
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/formularios.css') }}">
+{% endblock %}
+
 {% block corpo %}
-    <form action="{{ url_for('modulo.editar_modulo', id_m=modulo.id_modulo ) }}" method="post">
-        <input type="text" name="titulo" id="" value="{{modulo.titulo}}">
-        <input type="text" name="descricao" value="{{modulo.descricao}}">
-        <input type="text" name="nivel" id="" value="{{modulo.nivel}}">
-        <input type="text" name="tipo" value="{{modulo.tipo}}">
-        <button type="submit">Editar Modulo</button>
+<div class="form-pagina">
+
+    <h1>Editar Módulo</h1>
+
+    <p class="descricao">
+        Altere as informações do módulo.
+    </p>
+
+    {% if erro %}
+        <p class="erro">{{ erro }}</p>
+    {% endif %}
+
+    <form action="{{ url_for('modulo.editar_modulo', id_m=modulo.id_modulo) }}"
+          method="POST">
+
+        <label for="titulo">Título do módulo</label>
+        <input type="text" id="titulo" name="titulo"
+               value="{{ modulo.titulo }}" required>
+
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" name="descricao"
+                  required>{{ modulo.descricao }}</textarea>
+
+        <label for="nivel">Nível</label>
+        <input type="text" id="nivel" name="nivel"
+               value="{{ modulo.nivel }}" required>
+
+        <label for="tipo">Tipo</label>
+        <input type="text" id="tipo" name="tipo"
+               value="{{ modulo.tipo }}" required>
+
+        <button type="submit">Salvar alterações</button>
+
+        <a class="voltar" href="{{ url_for('modulo.modulos') }}">
+    Cancelar e voltar
+</a>
+
     </form>
+</div>
 {% endblock %}

@@ -1,12 +1,21 @@
-
 {% extends 'base.html' %}
 
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/formularios.css') }}">
+{% endblock %}
+
 {% block corpo %}
-<div class="form-aula">
-    <div class="titulo-form">
-        <h1>Cadastrar Aula</h1>
-        <p>Adicione uma nova aula ao módulo {{ modulo.titulo }}.</p>
-    </div>
+<div class="form-pagina">
+
+    <h1>Cadastrar Aula</h1>
+
+    <p class="descricao">
+        Adicione uma nova aula ao módulo {{ modulo.titulo }}.
+    </p>
+
+    {% if erro %}
+        <p class="erro">{{ erro }}</p>
+    {% endif %}
 
     <form method="POST" action="{{ url_for('aula.cadastrar_aula', id_m=modulo.id_modulo) }}">
 
@@ -24,9 +33,11 @@
 
         <button type="submit">Cadastrar Aula</button>
 
-        <a class="voltar" href="{{ url_for('modulo.modulo_intro', id_m=modulo.id_modulo) }}">
-            Voltar ao módulo
+        <a class="voltar"
+           href="{{ url_for('aula.listar_aulas', id_m=modulo.id_modulo) }}">
+            Voltar às aulas
         </a>
+
     </form>
 </div>
 {% endblock %}

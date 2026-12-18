@@ -1,22 +1,46 @@
 {% extends 'base.html' %}
 
-{% block corpo %}
-    <link rel="stylesheet" href="{{url_for('static', filename='css/cadastro_modulo.css')}}">
-    <div class="form">
-        <h1>Cadastro de Módulo</h1>        
-        <form action="{{ url_for('modulo.cadastro_modulo' ) }}" method="post">
-            <input type="text" name="titulo" id="" placeholder="Título">
-            <input type="text" name="descricao" placeholder="Descrição">
-            <input type="text" name="nivel" id="" placeholder="Nível">
-            <input type="text" name="tipo" placeholder="Tipo">
-            <button type="submit">Cadastrar</button>
-        </form>
-    </div>
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/formularios.css') }}">
+{% endblock %}
 
+{% block corpo %}
+<div class="form-pagina">
+
+    <h1>Cadastrar Módulo</h1>
+
+    <p class="descricao">
+        Preencha as informações para adicionar um novo módulo.
+    </p>
 
     {% if erro %}
-        <p style="color: red;">{{ erro }}</p>
+        <p class="erro">{{ erro }}</p>
     {% endif %}
 
+    <form action="{{ url_for('modulo.cadastro_modulo') }}" method="POST">
 
+        <label for="titulo">Título do módulo</label>
+        <input type="text" id="titulo" name="titulo"
+               placeholder="Digite o título do módulo" required>
+
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" name="descricao"
+                  placeholder="Descreva o conteúdo do módulo" required></textarea>
+
+        <label for="nivel">Nível</label>
+        <input type="text" id="nivel" name="nivel"
+               placeholder="Ex.: Básico, Intermediário ou Avançado" required>
+
+        <label for="tipo">Tipo</label>
+        <input type="text" id="tipo" name="tipo"
+               placeholder="Digite o tipo do módulo" required>
+
+        <button type="submit">Cadastrar Módulo</button>
+
+        <a class="voltar" href="{{ url_for('modulo.modulos') }}">
+    Voltar aos módulos
+</a>
+
+    </form>
+</div>
 {% endblock %}

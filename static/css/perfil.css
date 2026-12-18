@@ -1,110 +1,125 @@
-
 .perfil {
-    width: 900px;
-    max-width: 85%;
-    margin: 40px auto;
-    padding: 50px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px;
     background-color: #FFFEFE;
-    border-radius: 40px;
+    border-radius: 20px;
     box-shadow: 0px 4px 10px #00000020;
-    box-sizing: border-box;
 }
 
 .perfil h1 {
-    color: var(--cor-dos-textos);
-    font-family: Montserrat;
+    color: #F4762D;
+    font-family: Montserrat, sans-serif;
     font-weight: 800;
-    font-size: 55px;
+    font-size: 40px;
     margin-bottom: 30px;
 }
 
-.dados {
+.perfil-dados {
     background-color: #fff5e8;
-    padding: 20px;
+    padding: 25px;
     border-radius: 15px;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
-.dados p {
-    color: var(--cor-dos-textos);
+.perfil-dados p {
+    color: #F4762D;
     font-size: 18px;
     margin: 12px 0;
 }
 
-.form {
+.perfil-form {
     width: 100%;
-    padding: 30px;
+    padding: 25px;
     background-color: #fff5e8;
-    border-radius: 25px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    box-sizing: border-box;
+    border-radius: 15px;
 }
 
-.form h2 {
-    color: var(--cor-dos-textos);
-    font-family: Montserrat;
+.perfil-form h2 {
+    color: #F4762D;
+    font-family: Montserrat, sans-serif;
     font-size: 25px;
     font-weight: 800;
+    margin-bottom: 20px;
 }
 
-.form form {
+.perfil-form form {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-.inp {
+.perfil-inp {
     display: flex;
     align-items: center;
-    gap: 12px;
-}
-
-.icon {
-    color: #F4762D;
-    font-size: 28px;
-}
-
-.form input {
     width: 100%;
-    border-radius: 15px;
+    height: 60px;
     background-color: #FFFFFF;
-    padding: 18px;
     border: 1px solid #f3d8bd;
-    font-size: 17px;
-    box-sizing: border-box;
+    border-radius: 15px;
+    overflow: hidden;
 }
 
-.form input:focus {
-    outline: 2px solid #F4762D;
+.perfil-icon {
+    background-color: #F4762D;
+    color: #FFFFFF;
+    height: 100%;
+    width: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.form button {
-    background-color: #FFFFFF;
-    color: var(--cor-dos-textos);
-    font-weight: bold;
-    font-size: 18px;
+.perfil-icon i {
+    font-size: 30px;
+}
+
+.perfil-inp input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
     padding: 15px;
     border: none;
-    width: 100%;
+    outline: none;
+    font-size: 17px;
+}
+
+.perfil-inp input:focus {
+    outline: 2px solid #F4762D;
+    outline-offset: -2px;
+}
+
+.perfil-botoes {
+    display: flex;
+    gap: 15px;
+}
+
+.perfil-botoes button {
+    flex: 1;
+    min-height: 50px;
+    background-color: #FFFFFF;
+    color: #F4762D;
+    font-weight: bold;
+    font-size: 17px;
+    border: none;
     border-radius: 15px;
     cursor: pointer;
     box-shadow: 0px 4px 10px #00000030;
 }
 
-.form button:hover {
+.perfil-botoes button:hover {
     background-color: #F4762D;
     color: #FFFFFF;
-    transition: 0.5s;
+    transition: 0.3s;
 }
 
-.erro {
+.perfil-erro {
     color: red;
     font-weight: bold;
 }
 
-.acoes {
+.perfil-acoes {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -112,18 +127,18 @@
     margin-top: 30px;
 }
 
-.sair {
+.perfil-sair {
     color: #F4762D;
     font-weight: bold;
     text-decoration: none;
     font-size: 18px;
 }
 
-.sair:hover {
+.perfil-sair:hover {
     text-decoration: underline;
 }
 
-.excluir {
+.perfil-excluir {
     background-color: #FFFFFF;
     color: #D62828;
     border: 2px solid #D62828;
@@ -133,28 +148,28 @@
     cursor: pointer;
 }
 
-.excluir:hover {
+.perfil-excluir:hover {
     background-color: #D62828;
     color: #FFFFFF;
-    transition: 0.5s;
+    transition: 0.3s;
 }
 
 @media (max-width: 700px) {
     .perfil {
-        padding: 25px;
-        border-radius: 25px;
+        padding: 20px;
     }
 
     .perfil h1 {
-        font-size: 35px;
+        font-size: 32px;
     }
 
-    .acoes {
+    .perfil-botoes,
+    .perfil-acoes {
         flex-direction: column;
         align-items: stretch;
     }
 
-    .excluir {
+    .perfil-excluir {
         width: 100%;
     }
 }

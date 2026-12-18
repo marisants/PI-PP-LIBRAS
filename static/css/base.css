@@ -63,10 +63,10 @@ nav{
     color: var(--cor-branca);
     align-items: center;
 }
-main{
+main {
     flex: 1;
     background-color: var(--cor-fundo);
-    padding: 35px 550px;
+    padding: 35px;
 }
 footer{
     background-color: var(--cor-principal);
