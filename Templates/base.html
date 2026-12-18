@@ -13,7 +13,9 @@
 <body>
     <header>
         <div class="sup">
-            <img src="{{ url_for('static', filename='image/logo_topo.png' ) }}" alt="LOGO" height="84px" width="286">
+            <a href="{{ url_for('modulo.modulos') }}">
+                <img src="{{ url_for('static', filename='image/logo_topo.png' ) }}" alt="LOGO" height="84px" width="286">
+            </a>
             <div class="info">
                 <input class="pesq" type="text" placeholder="Pesquisar">
                 <i class="material-symbols-outlined">trending_up</i>
