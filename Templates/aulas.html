@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block corpo %}
+    <h1>Aulas - {{ modulo.titulo }}</h1>
+
+    <a href="{{ url_for('aula.cadastrar_aula', id_m=modulo.id_modulo) }}">
+        <button>Cadastrar Aula</button>
+    </a>
+    <div class="aulas">
+        {% if not aulas %}
+            <h2>Este módulo ainda não possui aulas.</h2>
+        {% else %}
+            {% for item in aulas %}
+                <div class="caixa">
+                    <h2>{{ item.titulo }}</h2>
+                    <a href="{{ url_for('aula.editar_aula', id_a=item.id_aula) }}">
+                        Editar
+                    </a>
+                    <form action="{{ url_for('aula.excluir_aula', id_a=item.id_aula) }}"
+                          method="POST"
+                          onsubmit="return confirm('Deseja excluir esta aula?')">
+                        <button type="submit">Excluir</button>
+                    </form>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block style %}
+<style>
+    main h1 {
+        color: #F4762D;
+        font-size: 40px;
+        margin-bottom: 25px;
+    }
+
+    .aulas {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .caixa {
+        padding: 25px;
+        border-radius: 10px;
+        background-color: #FCB876;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+    }
+</style>
+{% endblock %}

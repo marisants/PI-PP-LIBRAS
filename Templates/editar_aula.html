@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block corpo %}
+<div class="form">
+    <h1>Editar Aula</h1>
+    <form method="POST" action="{{ url_for('aula.editar_aula', id_a=aula.id_aula) }}">
+        <input type="text" name="titulo" value="{{ aula.titulo }}" placeholder="Título" required>
+        <input type="text" name="video" value="{{ aula.video }}" placeholder="Link do vídeo" required>
+        <input type="text" name="material" value="{{ aula.material or '' }}" placeholder="Link do material">
+        <button type="submit">Salvar alterações</button>
+    </form>
+</div>
+{% endblock %}

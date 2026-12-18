@@ -13,6 +13,7 @@ from models.progresso import Progresso
 
 from controllers.auth import auth
 from controllers.modulo_c import modulo
+from controllers.aula_c import aula
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "chave"
@@ -22,7 +23,7 @@ db.init_app(app)
 
 app.register_blueprint(auth)
 app.register_blueprint(modulo)
-
+app.register_blueprint(aula)
  
 @app.route("/")
 def index():

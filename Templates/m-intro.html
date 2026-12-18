@@ -6,7 +6,7 @@
         <div class="infor">
             <p>{{modulo.descricao}}</p>
         </div>
-        <a href="{{ url_for('modulo.modulo1_aulas' ) }}" id="button">Próximo</a>
+        <a href="{{ url_for('aula.listar_aulas', id_m=modulo.id_modulo) }}" id="button">Próximo</a>
         <form action="{{ url_for('modulo.excluir_modulo', id_m=modulo.id_modulo ) }}" method="post">
             <button>Excluir</button>
         </form>
