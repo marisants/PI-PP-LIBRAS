@@ -1,8 +1,9 @@
-from flask import Blueprint, render_template , redirect , url_for, request
+from flask import Blueprint, render_template , redirect , url_for, request, session
 from controllers.auth import login_obrigatorio
 from models import db
 from models.modulo import Modulo
 from models.aula import Aula
+from controllers.funcao import verificar_admin
 
 
 modulo = Blueprint("modulo", __name__)
@@ -57,6 +58,11 @@ def modulo1_aulas():
 def cadastro_modulo():
     if not login_obrigatorio():
         return redirect(url_for('auth.login'))
+    
+    id_usuario = session['usuario_id']
+        
+    if not verificar_admin(id_usuario):
+        return redirect(url_for('modulo.modulos'))
 
     erro = None
 
@@ -84,10 +90,14 @@ def cadastro_modulo():
     return render_template('cadastro_modulo.html', erro=erro)
 
 @modulo.route('/Excluir/<int:id_m>', methods=['POST'])
-
 def excluir_modulo(id_m):
     if not login_obrigatorio():
         return redirect(url_for('auth.login'))
+    
+    id_usuario = session['usuario_id']
+        
+    if not verificar_admin(id_usuario):
+        return redirect(url_for('modulo.modulos'))
 
     modulo = Modulo.query.filter_by(id_modulo=id_m).first()
     if modulo is None:
@@ -106,6 +116,10 @@ def excluir_modulo(id_m):
 @modulo.route('/Editar/<int:id_m>', methods = ['GET', 'POST'])
 def editar_modulo(id_m):
     modulo = Modulo.query.filter_by(id_modulo=id_m).first()
+    id_usuario = session['usuario_id']
+        
+    if not verificar_admin(id_usuario):
+        return redirect(url_for('modulo.modulos'))
     if modulo is None:
         return 'Modulo não encontrado', 404
 

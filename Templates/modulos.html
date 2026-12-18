@@ -2,7 +2,9 @@
 
 {% block corpo %}
     <h1>Módulos</h1>
-    <a href="{{ url_for('modulo.cadastro_modulo' ) }}"><button>Cadastrar Modulo</button></a>
+    {% if session['tipo'] == 'admin' %}
+        <a href="{{ url_for('modulo.cadastro_modulo' ) }}" ><button id="button">Cadastrar Modulo</button></a>
+    {% endif %}
     <div class="modulos">
         {% if not modulos %}
             <h1>Ainda não temos modulos disponiveis!</h1>
@@ -47,6 +49,22 @@
             border-radius: 5px;
             padding: 5px 10px;
             height: 36px;
+        }
+        #button {
+            background-color: #FFFFFF;
+            color: #F4762D;
+            font-weight: bold;
+            font-size: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0px 4px 10px 0px #00000080;
+            border: none;
+            width: 240px;
+            height: 50px;
+            border-radius: 15px;
+            cursor: pointer;
+            margin-bottom: 20px;
         }
     </style>
 {% endblock %}

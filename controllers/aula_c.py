@@ -1,8 +1,9 @@
-from flask import Blueprint, render_template, redirect, url_for, request
+from flask import Blueprint, render_template, redirect, url_for, request, session
 from controllers.auth import login_obrigatorio
 from models import db
 from models.aula import Aula
 from models.modulo import Modulo
+from controllers.funcao import verificar_admin
 
 aula = Blueprint("aula", __name__)
 
@@ -24,13 +25,16 @@ def listar_aulas(id_m):
         modulo=modulo
     )
 
-@aula.route('/modulo/<int:id_m>/cadastrar_aula',
-            methods=['GET', 'POST'])
+@aula.route('/modulo/<int:id_m>/cadastrar_aula', methods=['GET', 'POST'])
 def cadastrar_aula(id_m):
     if not login_obrigatorio():
         return redirect(url_for('auth.login'))
 
     modulo = Modulo.query.filter_by(id_modulo=id_m).first()
+    id_usuario = session['usuario_id']
+    
+    if not verificar_admin(id_usuario):
+        return redirect(url_for('aula.listar_aulas', id_m=id_m))
 
     if modulo is None:
         return 'Módulo não encontrado', 404
@@ -71,6 +75,10 @@ def editar_aula(id_a):
         return redirect(url_for('auth.login'))
 
     aula_atual = Aula.query.filter_by(id_aula=id_a).first()
+    id_usuario = session['usuario_id']
+        
+    if not verificar_admin(id_usuario):
+        return redirect(url_for('aula.listar_aulas', id_m=aula_atual.id_modulo))
 
     if aula_atual is None:
         return 'Aula não encontrada', 404
@@ -115,12 +123,15 @@ def excluir_aula(id_a):
         return redirect(url_for('auth.login'))
 
     aula_atual = Aula.query.filter_by(id_aula=id_a).first()
+    id_usuario = session['usuario_id']
 
     if aula_atual is None:
         return 'Aula não encontrada', 404
 
     id_m = aula_atual.id_modulo
-
+    
+    if not verificar_admin(id_usuario):
+            return redirect(url_for('aula.listar_aulas', id_m=id_m))
     db.session.delete(aula_atual)
     db.session.commit()
 

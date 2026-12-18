@@ -6,11 +6,15 @@
         <div class="infor">
             <p>{{modulo.descricao}}</p>
         </div>
-        <a href="{{ url_for('aula.listar_aulas', id_m=modulo.id_modulo) }}" id="button">Próximo</a>
-        <form action="{{ url_for('modulo.excluir_modulo', id_m=modulo.id_modulo ) }}" method="post">
-            <button>Excluir</button>
-        </form>
-        <a href="{{ url_for('modulo.editar_modulo', id_m=modulo.id_modulo ) }}">Editar Modulo</a>
+        <div class="butoes">
+            <a href="{{ url_for('aula.listar_aulas', id_m=modulo.id_modulo) }}" class="button">Próximo</a>
+            {% if session['tipo'] == 'admin' %}
+                <form action="{{ url_for('modulo.excluir_modulo', id_m=modulo.id_modulo ) }}" method="post">
+                    <button class="button">Excluir</button>
+                </form>
+                <a href="{{ url_for('modulo.editar_modulo', id_m=modulo.id_modulo ) }}" class="button">Editar Modulo</a>
+            {% endif %}
+        </div>
     </div>
 {% endblock %}
 
@@ -32,7 +36,7 @@
             font-size: 20px;
             margin-bottom: 55px;
         }
-        #button{
+        .button{
             background-color: #FFFFFF;
             color: #F4762D;
             font-weight: bold;
@@ -51,6 +55,11 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+        }
+        .butoes{
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
         }
     </style>
 {% endblock %}
