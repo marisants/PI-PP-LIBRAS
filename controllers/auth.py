@@ -13,27 +13,51 @@ auth = Blueprint("auth", __name__)
 @auth.route('/cadastro', methods=['GET', 'POST'])
 def cadastro():
     if request.method == "POST":
-        nome = request.form.get("nome","").strip()
-        email = request.form.get("email","").strip()
-        senha = request.form.get("senha","")
+        nome = request.form.get("nome", "").strip()
+        email = request.form.get("email", "").strip()
+        senha = request.form.get("senha", "")
 
         if not nome or not email or not senha.strip():
-            return render_template('cadastro.html', erro="Preencha todos os campos.")
+            return render_template(
+                'cadastro.html',
+                erro="Preencha todos os campos."
+            )
 
         usuario_existe = Usuario.query.filter_by(email=email).first()
 
         if usuario_existe:
-            return redirect(url_for("auth.cadastro"))
+            return render_template(
+                'cadastro.html',
+                erro="Este e-mail já está cadastrado."
+            )
 
-        usuario = Usuario(nome=nome, email=email, senha=generate_password_hash(senha))
-        db.session.add(usuario)
-        db.session.commit()
+        try:
+            usuario = Usuario(
+                nome=nome,
+                email=email,
+                senha=generate_password_hash(senha)
+            )
 
-        perfil = Perfil(tipo='usuario', id_usuario=usuario.id_usuario)
-        db.session.add(perfil)
-        db.session.commit()
+            db.session.add(usuario)
+            db.session.flush()
 
-        return redirect(url_for("auth.login"))
+            perfil = Perfil(
+                tipo='usuario',
+                id_usuario=usuario.id_usuario
+            )
+
+            db.session.add(perfil)
+            db.session.commit()
+
+            return redirect(url_for('auth.login'))
+
+        except Exception:
+            db.session.rollback()
+            return render_template(
+                'cadastro.html',
+                erro="Não foi possível realizar o cadastro."
+            )
+
     return render_template('cadastro.html')
 
 

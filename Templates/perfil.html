@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% block corpo %}
@@ -5,33 +6,49 @@
 <div class="perfil">
     <h1>Meu Perfil</h1>
 
-    <p>Nome: {{ usuario.nome }}</p>
-    <p>E-mail: {{ usuario.email }}</p>
+    <div class="dados">
+        <p><strong>Nome:</strong> {{ usuario.nome }}</p>
+        <p><strong>E-mail:</strong> {{ usuario.email }}</p>
+    </div>
 
-        <div class="form">
-            <form method="POST" action="/perfil">
-                <div class="inp">
-                    <div class="icon">
-                        <i class="material-symbols-outlined">how_to_reg</i>
-                    </div>
-                    <input type="text" placeholder="Nome do usuário" name="nome" value="{{ usuario.nome }}">
+    <div class="form">
+        <h2>Editar informações</h2>
+
+        <form method="POST" action="/perfil">
+            <div class="inp">
+                <div class="icon">
+                    <i class="material-symbols-outlined">how_to_reg</i>
                 </div>
-                <button type="submit">Salvar alterações</button>
-                <button type="reset">Cancelar</button>
-                {% if erro %}
-                    <p>{{ erro }}</p>
-                {% endif %}
-            </form>
-        </div>
-        <a href="{{ url_for('auth.logout') }}">Sair</a>
-        <form method="POST" action="{{ url_for('auth.excluir_conta') }}" onsubmit="return confirm('Tem certeza que deseja excluir sua conta?')">
-            <button type="submit">Excluir minha conta</button>
-</form>
+
+                <input type="text" placeholder="Nome do usuário"
+                       name="nome" value="{{ usuario.nome }}">
+            </div>
+
+            <button type="submit">Salvar alterações</button>
+            <button type="reset">Cancelar</button>
+
+            {% if erro %}
+                <p class="erro">{{ erro }}</p>
+            {% endif %}
+        </form>
+    </div>
+
+    <div class="acoes">
+        <a href="{{ url_for('auth.logout') }}" class="sair">Sair da conta</a>
+
+        <form method="POST"
+              action="{{ url_for('auth.excluir_conta') }}"
+              onsubmit="return confirm('Tem certeza que deseja excluir sua conta?')">
+
+            <button type="submit" class="excluir">
+                Excluir minha conta
+            </button>
+        </form>
+    </div>
 </div>
 
 {% endblock %}
 
 {% block style %}
-
-<link rel="stylesheet" href="{{url_for('static', filename='css/perfil.css')}}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/perfil.css') }}">
 {% endblock %}

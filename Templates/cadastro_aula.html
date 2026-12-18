@@ -1,13 +1,32 @@
+
 {% extends 'base.html' %}
 
 {% block corpo %}
-<div class="form">
-    <h1>Cadastrar Aula</h1>
+<div class="form-aula">
+    <div class="titulo-form">
+        <h1>Cadastrar Aula</h1>
+        <p>Adicione uma nova aula ao módulo {{ modulo.titulo }}.</p>
+    </div>
+
     <form method="POST" action="{{ url_for('aula.cadastrar_aula', id_m=modulo.id_modulo) }}">
-        <input type="text" name="titulo" placeholder="Título da aula" required>
-        <input type="text" name="video" placeholder="Link do vídeo" required>
-        <input type="text" name="material" placeholder="Link do material complementar">
+
+        <label for="titulo">Título da aula</label>
+        <input type="text" id="titulo" name="titulo"
+               placeholder="Digite o título da aula" required>
+
+        <label for="video">Link do vídeo</label>
+        <input type="url" id="video" name="video"
+               placeholder="Cole o link do vídeo" required>
+
+        <label for="material">Material complementar</label>
+        <input type="url" id="material" name="material"
+               placeholder="Link do material (opcional)">
+
         <button type="submit">Cadastrar Aula</button>
+
+        <a class="voltar" href="{{ url_for('modulo.modulo_intro', id_m=modulo.id_modulo) }}">
+            Voltar ao módulo
+        </a>
     </form>
 </div>
 {% endblock %}

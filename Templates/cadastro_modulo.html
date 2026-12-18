@@ -12,4 +12,11 @@
             <button type="submit">Cadastrar</button>
         </form>
     </div>
+
+
+    {% if erro %}
+        <p style="color: red;">{{ erro }}</p>
+    {% endif %}
+
+
 {% endblock %}
