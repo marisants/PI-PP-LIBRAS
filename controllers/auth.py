@@ -12,7 +12,7 @@ auth = Blueprint("auth", __name__)
 
 @auth.route('/cadastro', methods=['GET', 'POST'])
 def cadastro():
-    if session['usuario_id']:
+    if session.get('usuario_id'):
             return redirect(url_for('modulo.modulos'))
         
     if request.method == "POST":
@@ -66,7 +66,7 @@ def cadastro():
 
 @auth.route('/login', methods=['GET', 'POST'])
 def login():
-    if session['usuario_id']:
+    if session.get('usuario_id'):
         return redirect(url_for('modulo.modulos'))
     
     if request.method == "POST":
